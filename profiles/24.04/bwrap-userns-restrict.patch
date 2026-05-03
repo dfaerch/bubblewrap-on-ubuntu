@@ -1,0 +1,25 @@
+--- a/bwrap-userns-restrict24.04.02	2026-04-10 11:01:41.447218048 +0200
++++ b/bwrap-userns-restrict24.04.02.fixed	2026-04-18 21:45:38.632911194 +0200
+@@ -17,7 +17,7 @@
+ 
+ include <tunables/global>
+ 
+-profile bwrap /usr/bin/bwrap flags=(attach_disconnected) {
++profile bwrap /usr/bin/bwrap flags=(attach_disconnected,mediate_deleted) {
+   allow capability,
+   # not allow all, to allow for pix stack
+   # sadly we have to allow  m every where to allow children to work under
+@@ -42,7 +42,7 @@
+   include if exists <local/bwrap-userns-restrict>
+ }
+ 
+-profile unpriv_bwrap flags=(attach_disconnected) {
++profile unpriv_bwrap flags=(attach_disconnected,mediate_deleted) {
+   # not allow all, to allow for pix stack
+   allow file rwlkm /{**,},
+   allow network,
+@@ -66,4 +66,3 @@
+   # Site-specific additions and overrides. See local/README for details.
+   include if exists <local/unpriv_bwrap>
+ }
+-

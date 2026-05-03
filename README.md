@@ -66,7 +66,7 @@ You can get a pre-made apparmor profile [here](profiles/24.04/bwrap-userns-restr
 
 or if don't like using the pre-made, you can make your own by doing `apt install apparmor-profiles`, copy /usr/share/apparmor/extra-profiles/bwrap-userns-restrict somewhere and apply this simple [patch](profiles/24.04/bwrap-userns-restrict.patch)
 
-To install, see the [Installing it](#installing-it) section above.
+To install, see the [Install it](#install-it) section above.
 
 ### Solution 2: Allow bwrap or tool to create namespaces
 
@@ -88,7 +88,7 @@ profile codex_userns /path/to/codex flags=(unconfined) {
 
 That way, you grant namespace creation to your tool, and not to all unrelated instances of `bwrap`. But like before, anything running inside the sandbox will still be able to create namespaces, which is why **Solution 1** is preferred.
 
-To install, see the [Installing it](#installing-it) section above.
+To install, see the [Install it](#install-it) section above.
 
 
 
